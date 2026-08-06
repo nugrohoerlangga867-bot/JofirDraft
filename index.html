@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOFIR — A Boutique Guest House in the Heart of Serenity</title>
+<meta name="description" content="JOFIR is a boutique guest house where warm hospitality, elegant design, and quiet comfort meet. Book your stay directly with us.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+  :root{
+    --bg:#f5f0e8;
+    --bg-alt:#ede4d3;
+    --bg-soft:#faf6ef;
+    --bg-dark:#1a1510;
+    --bg-dark-alt:#251f17;
+    --fg:#1f1a14;
+    --fg-soft:#3a3128;
+    --fg-light:#f5f0e8;
+    --muted:#6b5d4d;
+    --muted-light:#a89a85;
+    --accent:#b08d57;
+    --accent-deep:#8a6d3f;
+    --accent-light:#d4b886;
+    --accent-glow:rgba(176,141,87,0.25);
+    --card:#ffffff;
+    --border:rgba(31,26,20,0.08);
+    --border-strong:rgba(31,26,20,0.18);
+    --shadow-sm:0 4px 20px rgba(31,26,20,0.06);
+    --shadow-md:0 20px 50px rgba(31,26,20,0.10);
+    --shadow-lg:0 40px 80px rgba(31,26,20,0.15);
+  }
+
+  *{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background-color:var(--bg);
+    color:var(--fg);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(176,141,87,0.04) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(176,141,87,0.03) 0px, transparent 50%);
+  }
+
+  /* Texture overlay */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:0.4;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+
+  /* Typography */
+  .font-display{ font-family:'Fraunces',serif; font-optical-sizing:auto; }
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    font-size:0.75rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-weight:500;
+    color:var(--accent-deep);
+  }
+  .display-hero{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-optical-sizing:auto;
+    line-height:0.95;
+    letter-spacing:-0.03em;
+  }
+  .display-section{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-optical-sizing:auto;
+    line-height:1.0;
+    letter-spacing:-0.025em;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--bg-alt); }
+  ::-webkit-scrollbar-thumb{ background:var(--accent); border-radius:10px; border:2px solid var(--bg-alt); }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--accent-deep); }
+
+  /* Selection */
+  ::selection{ background:var(--accent); color:var(--fg-light); }
+
+  /* Navbar */
+  .navbar{
+    transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+    backdrop-filter:blur(0px);
+  }
+  .navbar.scrolled{
+    background:rgba(245,240,232,0.85);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 4px 30px rgba(31,26,20,0.04);
+  }
+  .navbar.scrolled .nav-link{ color:var(--fg-soft); }
+  .navbar.scrolled .nav-link:hover{ color:var(--accent-deep); }
+  .navbar.scrolled .logo-text{ color:var(--fg); }
+  .navbar.scrolled .nav-cta{ background:var(--fg); color:var(--fg-light); }
+  .navbar.scrolled .nav-cta:hover{ background:var(--accent-deep); }
+
+  .nav-link{
+    position:relative;
+    color:rgba(245,240,232,0.85);
+    font-size:0.875rem;
+    font-weight:500;
+    letter-spacing:0.02em;
+    transition:color 0.3s ease;
+    padding:0.5rem 0;
+  }
+  .nav-link::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:0;
+    height:1px;
+    background:var(--accent);
+    transition:width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .nav-link:hover::after, .nav-link.active::after{ width:100%; }
+  .nav-link:hover, .nav-link.active{ color:var(--accent-light); }
+  .navbar.scrolled .nav-link.active{ color:var(--accent-deep); }
+
+  .logo-text{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:0.3em;
+    color:var(--fg-light);
+    transition:color 0.5s ease;
+  }
+
+  .nav-cta{
+    background:rgba(245,240,232,0.95);
+    color:var(--fg);
+    padding:0.7rem 1.6rem;
+    border-radius:999px;
+    font-size:0.825rem;
+    font-weight:600;
+    letter-spacing:0.03em;
+    transition:all 0.3s ease;
+    border:1px solid rgba(245,240,232,0.3);
+  }
+  .nav-cta:hover{ transform:translateY(-2px); box-shadow:0 10px 25px rgba(31,26,20,0.15); }
+
+  /* Hero */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=80');
+    background-size:cover;
+    background-position:center;
+    transform:scale(1.05);
+    animation:kenburns 20s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  @keyframes kenburns{
+    0%{ transform:scale(1.05) translateY(0); }
+    100%{ transform:scale(1.15) translateY(-2%); }
+  }
+  .hero-overlay{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(180deg, rgba(26,21,16,0.55) 0%, rgba(26,21,16,0.35) 40%, rgba(26,21,16,0.75) 100%),
+      radial-gradient(ellipse at center, transparent 0%, rgba(26,21,16,0.3) 100%);
+  }
+
+  /* Glass booking card */
+  .glass-card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(24px) saturate(180%);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.22);
+    box-shadow:0 20px 60px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .glass-input{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    color:var(--fg-light);
+    transition:all 0.3s ease;
+  }
+  .booking-summary{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.18);
+    box-shadow:0 20px 50px rgba(0,0,0,0.16);
+  }
+  .glass-input:focus{
+    background:rgba(255,255,255,0.15);
+    border-color:rgba(212,184,134,0.6);
+    outline:none;
+    box-shadow:0 0 0 3px rgba(212,184,134,0.15);
+  }
+  .glass-input::placeholder{ color:rgba(245,240,232,0.5); }
+  .glass-input option{ background:var(--bg-dark); color:var(--fg-light); }
+  input[type="date"].glass-input::-webkit-calendar-picker-indicator{
+    filter:invert(1);
+    opacity:0.6;
+    cursor:pointer;
+  }
+
+  /* Buttons */
+  .btn-primary{
+    background:var(--accent);
+    color:var(--fg-light);
+    padding:1rem 2.4rem;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.875rem;
+    letter-spacing:0.04em;
+    transition:all 0.4s cubic-bezier(0.4,0,0.2,1);
+    position:relative;
+    overflow:hidden;
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .btn-primary::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:var(--accent-deep);
+    transform:translateX(-101%);
+    transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .btn-primary:hover::before{ transform:translateX(0); }
+  .btn-primary span, .btn-primary svg{ position:relative; z-index:1; }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 20px 40px rgba(176,141,87,0.4); }
+
+  .btn-outline{
+    background:transparent;
+    color:var(--fg-light);
+    padding:1rem 2.4rem;
+    border-radius:999px;
+    font-weight:500;
+    font-size:0.875rem;
+    letter-spacing:0.04em;
+    border:1px solid rgba(245,240,232,0.4);
+    transition:all 0.4s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .btn-outline:hover{
+    background:rgba(245,240,232,0.1);
+    border-color:rgba(245,240,232,0.8);
+    transform:translateY(-3px);
+  }
+
+  .btn-dark{
+    background:var(--fg);
+    color:var(--fg-light);
+    padding:1rem 2.4rem;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.875rem;
+    letter-spacing:0.04em;
+    transition:all 0.4s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .btn-dark:hover{
+    background:var(--accent-deep);
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px rgba(176,141,87,0.3);
+  }
+
+  /* Scroll reveal */
+  .reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > *{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-stagger.in-view > *{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.in-view > *:nth-child(1){ transition-delay:0.1s; }
+  .reveal-stagger.in-view > *:nth-child(2){ transition-delay:0.25s; }
+  .reveal-stagger.in-view > *:nth-child(3){ transition-delay:0.4s; }
+  .reveal-stagger.in-view > *:nth-child(4){ transition-delay:0.55s; }
+
+  /* Hero text reveal */
+  .hero-reveal{
+    opacity:0;
+    transform:translateY(40px);
+    animation:heroReveal 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes heroReveal{
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator{
+    position:absolute;
+    bottom:2.5rem;
+    left:50%;
+    transform:translateX(-50%);
+    color:rgba(245,240,232,0.7);
+    font-size:0.7rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1rem;
+    z-index:5;
+  }
+  .scroll-line{
+    width:1px;
+    height:60px;
+    background:linear-gradient(to bottom, rgba(245,240,232,0.6), transparent);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-line::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:30%;
+    background:var(--accent-light);
+    animation:scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%{ transform:translateY(-100%); }
+    100%{ transform:translateY(400%); }
+  }
+
+  /* Cards */
+  .experience-card{
+    background:var(--card);
+    border-radius:1.5rem;
+    overflow:hidden;
+    transition:all 0.6s cubic-bezier(0.4,0,0.2,1);
+    border:1px solid var(--border);
+  }
+  .experience-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-lg);
+    border-color:var(--accent-light);
+  }
+  .experience-card .card-img{
+    overflow:hidden;
+  }
+  .experience-card .card-img img{
+    transition:transform 1s cubic-bezier(0.4,0,0.2,1);
+  }
+  .experience-card:hover .card-img img{ transform:scale(1.08); }
+
+  /* Room card */
+  .room-card{
+    background:var(--card);
+    border-radius:1.75rem;
+    overflow:hidden;
+    transition:all 0.6s cubic-bezier(0.4,0,0.2,1);
+    border:1px solid var(--border);
+  }
+  .room-card:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--shadow-lg);
+  }
+  .room-card .room-img{
+    overflow:hidden;
+    position:relative;
+  }
+  .room-card .room-img img{
+    transition:transform 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .room-card:hover .room-img img{ transform:scale(1.08); }
+  .room-card .room-img::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(26,21,16,0.4) 0%, transparent 50%);
+    opacity:0;
+    transition:opacity 0.5s ease;
+  }
+  .room-card:hover .room-img::after{ opacity:1; }
+
+  /* Section dividers */
+  .ornament{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    justify-content:center;
+  }
+  .ornament::before, .ornament::after{
+    content:'';
+    height:1px;
+    width:40px;
+    background:var(--accent);
+    opacity:0.5;
+  }
+
+  /* Facility icon */
+  .facility-item{
+    transition:all 0.5s ease;
+  }
+  .facility-item:hover .facility-icon{
+    background:var(--accent);
+    color:var(--fg-light);
+    transform:translateY(-4px) rotate(-6deg);
+    box-shadow:0 12px 30px rgba(176,141,87,0.3);
+  }
+  .facility-icon{
+    width:64px;
+    height:64px;
+    border-radius:1rem;
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--accent-deep);
+    transition:all 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Gallery */
+  .gallery-item{
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    border-radius:1rem;
+  }
+  .gallery-item img{
+    transition:transform 1s cubic-bezier(0.4,0,0.2,1);
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .gallery-item:hover img{ transform:scale(1.1); }
+  .gallery-item::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(26,21,16,0.3);
+    opacity:0;
+    transition:opacity 0.4s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .gallery-item:hover::after{ opacity:1; }
+  .gallery-item .zoom-icon{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0.8);
+    opacity:0;
+    color:white;
+    transition:all 0.4s ease;
+    z-index:2;
+  }
+  .gallery-item:hover .zoom-icon{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+  }
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(26,21,16,0.95);
+    backdrop-filter:blur(10px);
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.4s ease;
+  }
+  .lightbox.active{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .lightbox img{
+    max-width:90vw;
+    max-height:85vh;
+    border-radius:1rem;
+    box-shadow:0 40px 80px rgba(0,0,0,0.5);
+  }
+
+  /* Testimonial */
+  .testimonial-card{
+    background:var(--card);
+    border-radius:1.5rem;
+    padding:2.5rem;
+    border:1px solid var(--border);
+    transition:all 0.5s ease;
+    position:relative;
+  }
+  .testimonial-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow-md);
+    border-color:var(--accent-light);
+  }
+  .testimonial-card .quote-mark{
+    font-family:'Fraunces',serif;
+    font-size:5rem;
+    line-height:1;
+    color:var(--accent-light);
+    opacity:0.4;
+    position:absolute;
+    top:1rem;
+    right:1.5rem;
+  }
+
+  /* FAQ */
+  .faq-item{
+    border-bottom:1px solid var(--border);
+    transition:all 0.3s ease;
+  }
+  .faq-question{
+    padding:1.75rem 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    transition:color 0.3s ease;
+  }
+  .faq-question:hover{ color:var(--accent-deep); }
+  .faq-answer{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1), padding 0.5s ease;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  .faq-item.active .faq-answer{
+    max-height:300px;
+    padding-bottom:1.75rem;
+  }
+  .faq-item.active .faq-icon{ transform:rotate(45deg); }
+  .faq-icon{ transition:transform 0.4s ease; color:var(--accent); }
+
+  /* Contact info card */
+  .contact-card{
+    background:var(--card);
+    border-radius:1.5rem;
+    padding:2rem;
+    border:1px solid var(--border);
+    transition:all 0.4s ease;
+  }
+  .contact-card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow-md);
+    border-color:var(--accent-light);
+  }
+
+  /* Final CTA */
+  .final-cta{
+    background:var(--bg-dark);
+    position:relative;
+    overflow:hidden;
+  }
+  .final-cta::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=2000&q=80');
+    background-size:cover;
+    background-position:center;
+    opacity:0.15;
+  }
+
+  /* WhatsApp float */
+  .whatsapp-float{
+    position:fixed;
+    bottom:2rem;
+    right:2rem;
+    width:56px;
+    height:56px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    z-index:50;
+    box-shadow:0 10px 30px rgba(37,211,102,0.4);
+    transition:all 0.3s ease;
+    animation:pulse 2s infinite;
+  }
+  .whatsapp-float:hover{ transform:scale(1.1); }
+  @keyframes pulse{
+    0%{ box-shadow:0 10px 30px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.5); }
+    70%{ box-shadow:0 10px 30px rgba(37,211,102,0.4), 0 0 0 15px rgba(37,211,102,0); }
+    100%{ box-shadow:0 10px 30px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* Back to top */
+  .back-top{
+    position:fixed;
+    bottom:2rem;
+    left:2rem;
+    width:48px;
+    height:48px;
+    background:var(--fg);
+    color:var(--fg-light);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    opacity:0;
+    pointer-events:none;
+    transition:all 0.4s ease;
+    box-shadow:0 10px 30px rgba(31,26,20,0.3);
+  }
+  .back-top.visible{ opacity:1; pointer-events:auto; }
+  .back-top:hover{ background:var(--accent-deep); transform:translateY(-4px); }
+
+  /* Mobile menu */
+  .mobile-menu{
+    position:fixed;
+    inset:0;
+    background:var(--bg-dark);
+    z-index:90;
+    transform:translateX(100%);
+    transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2rem;
+  }
+  .mobile-menu.active{ transform:translateX(0); }
+  .mobile-menu a{
+    font-family:'Fraunces',serif;
+    font-size:2rem;
+    color:var(--fg-light);
+    transition:color 0.3s ease;
+  }
+  .mobile-menu a:hover{ color:var(--accent-light); }
+
+  /* Stats counter */
+  .stat-number{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-size:3.5rem;
+    line-height:1;
+    color:var(--accent-deep);
+    letter-spacing:-0.02em;
+  }
+
+  /* Map */
+  .map-container{
+    border-radius:1.5rem;
+    overflow:hidden;
+    border:1px solid var(--border);
+    filter:sepia(0.2) saturate(0.9) hue-rotate(-10deg);
+    transition:filter 0.5s ease;
+  }
+  .map-container:hover{ filter:sepia(0.1) saturate(1) hue-rotate(0deg); }
+
+  /* Floating decorative shapes */
+  .deco-shape{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.4;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  /* Marquee */
+  @keyframes marquee{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+  }
+  .marquee-track{
+    display:flex;
+    animation:marquee 30s linear infinite;
+    gap:4rem;
+    width:max-content;
+  }
+
+  /* Newsletter input */
+  .newsletter-input{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(245,240,232,0.2);
+    color:var(--fg-light);
+    padding:0.9rem 1.25rem;
+    border-radius:999px;
+    transition:all 0.3s ease;
+  }
+  .newsletter-input:focus{
+    outline:none;
+    border-color:var(--accent-light);
+    background:rgba(255,255,255,0.08);
+  }
+  .newsletter-input::placeholder{ color:rgba(245,240,232,0.4); }
+
+  /* Toast */
+  .toast{
+    position:fixed;
+    top:6rem;
+    right:2rem;
+    background:var(--fg);
+    color:var(--fg-light);
+    padding:1rem 1.5rem;
+    border-radius:0.75rem;
+    box-shadow:var(--shadow-lg);
+    z-index:200;
+    transform:translateX(120%);
+    transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+    max-width:380px;
+  }
+  .toast.show{ transform:translateX(0); }
+
+  @media (max-width: 768px){
+    .display-hero{ font-size:3.5rem !important; }
+    .stat-number{ font-size:2.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+    .hero-bg{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar fixed top-0 left-0 right-0 z-50 px-6 lg:px-12 py-5">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#home" class="logo-text text-xl md:text-2xl">JOFIR</a>
+    
+    <div class="hidden lg:flex items-center gap-9">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#rooms" class="nav-link">Rooms</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#facilities" class="nav-link">Facilities</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="#book" class="nav-cta hidden md:inline-flex items-center gap-2">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        Book Now
+      </a>
+      <button id="menuToggle" class="lg:hidden text-white p-2" aria-label="Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button id="menuClose" class="absolute top-6 right-6 text-white p-2" aria-label="Close">
+    <i data-lucide="x" class="w-7 h-7"></i>
+  </button>
+  <a href="#home" class="mobile-link">Home</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#rooms" class="mobile-link">Rooms</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#facilities" class="mobile-link">Facilities</a>
+  <a href="#reviews" class="mobile-link">Reviews</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#book" class="btn-primary mt-4"><span>Book Your Stay</span></a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 min-h-screen flex flex-col justify-center pt-32 pb-40">
+    <div class="max-w-4xl">
+      <div class="hero-reveal flex items-center gap-3 mb-6" style="animation-delay:0.2s">
+        <div class="w-12 h-px bg-[var(--accent-light)]"></div>
+        <span class="eyebrow text-[var(--accent-light)]">Boutique Guest House · Est. 2014</span>
+      </div>
+      
+      <h1 class="display-hero text-white text-6xl md:text-8xl lg:text-9xl mb-8 hero-reveal" style="animation-delay:0.4s">
+        Where every<br>
+        stay becomes<br>
+        <em class="text-[var(--accent-light)] font-light italic">a memory.</em>
+      </h1>
+      
+      <p class="text-white/80 text-lg md:text-xl max-w-xl leading-relaxed mb-10 hero-reveal" style="animation-delay:0.7s">
+        Nestled in quiet elegance, JOFIR is more than a guest house — it's a sanctuary of warmth, comfort, and genuine hospitality, designed for travelers who value the art of staying well.
+      </p>
+      
+      <div class="flex flex-wrap gap-4 hero-reveal" style="animation-delay:0.9s">
+        <a href="#book" class="btn-primary">
+          <span>Book Your Stay</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#rooms" class="btn-outline">
+          Explore Rooms
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glass Booking Card -->
+  <div id="book" class="absolute bottom-0 left-0 right-0 z-20 px-6 lg:px-12 translate-y-1/2">
+    <div class="max-w-6xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 md:p-8">
+        <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+          <div>
+            <h3 class="font-display text-white text-2xl font-light">Reserve your escape</h3>
+            <p class="text-white/60 text-sm mt-1">Best rate guaranteed · No booking fees</p>
+          </div>
+          <div class="flex items-center gap-2 text-white/70 text-xs">
+            <i data-lucide="badge-check" class="w-4 h-4 text-[var(--accent-light)]"></i>
+            <span>Direct booking benefits</span>
+          </div>
+        </div>
+        
+        <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-4 gap-4" onsubmit="handleBooking(event)">
+          <div>
+            <label class="block text-white/60 text-xs uppercase tracking-wider mb-2">Check-in</label>
+            <input id="bookingCheckin" name="checkin" type="date" class="glass-input w-full px-4 py-3 rounded-xl text-sm" required>
+          </div>
+          <div>
+            <label class="block text-white/60 text-xs uppercase tracking-wider mb-2">Check-out</label>
+            <input id="bookingCheckout" name="checkout" type="date" class="glass-input w-full px-4 py-3 rounded-xl text-sm" required>
+          </div>
+          <div>
+            <label class="block text-white/60 text-xs uppercase tracking-wider mb-2">Guests</label>
+            <select id="bookingGuests" name="guests" class="glass-input w-full px-4 py-3 rounded-xl text-sm" required>
+              <option>1 Adult</option>
+              <option selected>2 Adults</option>
+              <option>2 Adults, 1 Child</option>
+              <option>2 Adults, 2 Children</option>
+              <option>Family (4+)</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="btn-primary w-full justify-center">
+              <span>Check Availability</span>
+            </button>
+          </div>
+        </form>
+        <div id="bookingSummary" class="booking-summary hidden mt-5 rounded-3xl p-5 text-white/90">
+          <p class="text-[var(--accent-light)] text-sm uppercase tracking-[0.18em] mb-3">Booking request ready</p>
+          <div id="bookingSummaryText" class="text-sm leading-relaxed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator hidden md:flex">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE JOFIR ============ -->
+<section class="py-32 lg:py-44 px-6 lg:px-12 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20 reveal">
+      <div class="ornament mb-6">
+        <span class="eyebrow">The JOFIR Difference</span>
+      </div>
+      <h2 class="display-section text-5xl md:text-6xl lg:text-7xl max-w-4xl mx-auto">
+        Not just a stay.<br>
+        <em class="italic text-[var(--accent-deep)] font-light">An experience.</em>
+      </h2>
+      <p class="text-[var(--muted)] text-lg max-w-2xl mx-auto mt-6 leading-relaxed">
+        Every detail at JOFIR is crafted with intention — to make you feel at home, yet wonderfully away.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 reveal-stagger">
+      <!-- Card 1 -->
+      <div class="experience-card">
+        <div class="card-img h-72">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Personalized hospitality" class="w-full h-full object-cover">
+        </div>
+        <div class="p-8">
+          <div class="text-[var(--accent)] font-display text-sm mb-3 tracking-widest">01 — HOSPITALITY</div>
+          <h3 class="font-display text-2xl mb-3 font-medium">Personalized welcome</h3>
+          <p class="text-[var(--muted)] leading-relaxed">
+            From the moment you arrive, you're greeted by name, with a warm drink and a quiet conversation about your day. We don't host guests — we welcome friends.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="experience-card">
+        <div class="card-img h-72">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Thoughtful design" class="w-full h-full object-cover">
+        </div>
+        <div class="p-8">
+          <div class="text-[var(--accent)] font-display text-sm mb-3 tracking-widest">02 — DESIGN</div>
+          <h3 class="font-display text-2xl mb-3 font-medium">Thoughtfully designed rooms</h3>
+          <p class="text-[var(--muted)] leading-relaxed">
+            Each room balances modern comfort with timeless warmth — natural textures, soft lighting, and the kind of quiet that helps you truly rest.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="experience-card">
+        <div class="card-img h-72">
+          <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=800&q=80" alt="Culinary moments" class="w-full h-full object-cover">
+        </div>
+        <div class="p-8">
+          <div class="text-[var(--accent)] font-display text-sm mb-3 tracking-widest">03 — CULINARY</div>
+          <h3 class="font-display text-2xl mb-3 font-medium">Homemade breakfast ritual</h3>
+          <p class="text-[var(--muted)] leading-relaxed">
+            Wake to the aroma of freshly baked bread, locally sourced produce, and slow-brewed coffee. Breakfast at JOFIR is a ritual, not a routine.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="mt-20 pt-12 border-t border-[var(--border)] grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal">
+      <div>
+        <div class="stat-number" data-target="2487">0</div>
+        <p class="text-[var(--muted)] text-sm mt-2 uppercase tracking-wider">Guests welcomed</p>
+      </div>
+      <div>
+        <div class="stat-number" data-target="11">0</div>
+        <p class="text-[var(--muted)] text-sm mt-2 uppercase tracking-wider">Years of hospitality</p>
+      </div>
+      <div>
+        <div class="stat-number" data-target="98">0</div>
+        <p class="text-[var(--muted)] text-sm mt-2 uppercase tracking-wider">% satisfaction rate</p>
+      </div>
+      <div>
+        <div class="stat-number" data-target="4">0</div>
+        <p class="text-[var(--muted)] text-sm mt-2 uppercase tracking-wider">Star boutique rated</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-32 lg:py-44 px-6 lg:px-12 bg-[var(--bg-soft)] relative overflow-hidden">
+  <div class="deco-shape w-96 h-96 bg-[var(--accent)] -top-20 -right-20"></div>
+  
+  <div class="max-w-7xl mx-auto relative">
+    <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+      <div class="reveal">
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80" alt="JOFIR guest house" class="w-full h-[600px] object-cover">
+          </div>
+          <div class="absolute -bottom-8 -left-8 lg:-left-12 bg-[var(--bg)] rounded-2xl p-6 shadow-2xl border border-[var(--border)] max-w-xs hidden md:block">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-[var(--accent)] flex items-center justify-center text-white">
+                <i data-lucide="award" class="w-7 h-7"></i>
+              </div>
+              <div>
+                <div class="font-display text-2xl font-medium">Award</div>
+                <p class="text-sm text-[var(--muted)]">Boutique Hospitality 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="display-section text-5xl md:text-6xl mt-4 mb-8">
+          A home built on<br>
+          <em class="italic text-[var(--accent-deep)] font-light">care & detail.</em>
+        </h2>
+        <p class="text-[var(--fg-soft)] text-lg leading-relaxed mb-6">
+          JOFIR began with a simple belief — that hospitality is not a service, but a feeling. Founded in 2014 by a family passionate about hosting, we transformed a quiet heritage residence into a boutique guest house where every corner tells a story.
+        </p>
+        <p class="text-[var(--muted)] leading-relaxed mb-10">
+          From the carefully chosen linens to the garden where herbs grow for our breakfasts, every choice is personal. We don't measure success in occupancy, but in the moments guests carry home — the slow mornings, the conversations by the fireplace, the feeling of being truly welcomed.
+        </p>
+        
+        <div class="grid grid-cols-2 gap-6 mb-10">
+          <div class="flex items-start gap-3">
+            <i data-lucide="heart" class="w-5 h-5 text-[var(--accent)] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-medium mb-1">Family-run</h4>
+              <p class="text-sm text-[var(--muted)]">Personally managed by the founders</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="leaf" class="w-5 h-5 text-[var(--accent)] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-medium mb-1">Sustainable</h4>
+              <p class="text-sm text-[var(--muted)]">Locally sourced & eco-conscious</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-[var(--accent)] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-medium mb-1">Trusted</h4>
+              <p class="text-sm text-[var(--muted)]">Thousands of happy returning guests</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="map-pin" class="w-5 h-5 text-[var(--accent)] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-medium mb-1">Central location</h4>
+              <p class="text-sm text-[var(--muted)]">Minutes from the old town</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#rooms" class="inline-flex items-center gap-2 text-[var(--accent-deep)] font-medium border-b border-[var(--accent)] pb-1 hover:gap-3 transition-all">
+          Discover our rooms
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED ROOMS ============ -->
+<section id="rooms" class="py-32 lg:py-44 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-wrap items-end justify-between gap-8 mb-16 reveal">
+      <div>
+        <span class="eyebrow">Accommodations</span>
+        <h2 class="display-section text-5xl md:text-6xl lg:text-7xl mt-4 max-w-2xl">
+          Rooms designed<br>for <em class="italic text-[var(--accent-deep)] font-light">rest.</em>
+        </h2>
+      </div>
+      <p class="text-[var(--muted)] max-w-md leading-relaxed">
+        Four distinct rooms, each with its own character. All featuring premium bedding, natural light, and the quiet comfort JOFIR is known for.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Room 1 -->
+      <div class="room-card reveal">
+        <div class="room-img h-80 lg:h-96">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=80" alt="Garden Suite" class="w-full h-full object-cover">
+        </div>
+        <div class="p-8">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="eyebrow mb-2">Suite</div>
+              <h3 class="font-display text-3xl font-medium">The Garden Suite</h3>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-3xl text-[var(--accent-deep)]">€240</div>
+              <div class="text-xs text-[var(--muted)] uppercase tracking-wider">per night</div>
+            </div>
+          </div>
+          <p class="text-[var(--muted)] leading-relaxed mb-6">
+            A spacious suite overlooking the private garden, featuring a king-size bed, sitting area, and an ensuite bathroom with a freestanding tub.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-6 text-sm text-[var(--fg-soft)]">
+            <span class="flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-[var(--accent)]"></i> King bed</span>
+            <span class="flex items-center gap-2"><i data-lucide="maximize" class="w-4 h-4 text-[var(--accent)]"></i> 42 m²</span>
+            <span class="flex items-center gap-2"><i data-lucide="trees" class="w-4 h-4 text-[var(--accent)]"></i> Garden view</span>
+            <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[var(--accent)]"></i> 2 guests</span>
+          </div>
+          <a href="#book" class="btn-dark w-full justify-center">
+            <span>Reserve Suite</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="room-card reveal">
+        <div class="room-img h-80 lg:h-96">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80" alt="Heritage Room" class="w-full h-full object-cover">
+        </div>
+        <div class="p-8">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="eyebrow mb-2">Classic</div>
+              <h3 class="font-display text-3xl font-medium">The Heritage Room</h3>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-3xl text-[var(--accent-deep)]">€180</div>
+              <div class="text-xs text-[var(--muted)] uppercase tracking-wider">per night</div>
+            </div>
+          </div>
+          <p class="text-[var(--muted)] leading-relaxed mb-6">
+            Warm and intimate, this room preserves original architectural details while offering modern comfort. Perfect for couples and solo travelers.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-6 text-sm text-[var(--fg-soft)]">
+            <span class="flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-[var(--accent)]"></i> Queen bed</span>
+            <span class="flex items-center gap-2"><i data-lucide="maximize" class="w-4 h-4 text-[var(--accent)]"></i> 28 m²</span>
+            <span class="flex items-center gap-2"><i data-lucide="building" class="w-4 h-4 text-[var(--accent)]"></i> Courtyard view</span>
+            <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[var(--accent)]"></i> 2 guests</span>
+          </div>
+          <a href="#book" class="btn-dark w-full justify-center">
+            <span>Reserve Room</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="room-card reveal">
+        <div class="room-img h-80 lg:h-96">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1000&q=80" alt="Family Loft" class="w-full h-full object-cover">
+        </div>
+        <div class="p-8">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="eyebrow mb-2">Family</div>
+              <h3 class="font-display text-3xl font-medium">The Family Loft</h3>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-3xl text-[var(--accent-deep)]">€290</div>
+              <div class="text-xs text-[var(--muted)] uppercase tracking-wider">per night</div>
+            </div>
+          </div>
+          <p class="text-[var(--muted)] leading-relaxed mb-6">
+            A two-level loft designed for families, with a master bedroom upstairs and a cozy lounge area downstairs that converts into a children's space.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-6 text-sm text-[var(--fg-soft)]">
+            <span class="flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-[var(--accent)]"></i> 2 beds</span>
+            <span class="flex items-center gap-2"><i data-lucide="maximize" class="w-4 h-4 text-[var(--accent)]"></i> 55 m²</span>
+            <span class="flex items-center gap-2"><i data-lucide="sun" class="w-4 h-4 text-[var(--accent)]"></i> Skylight</span>
+            <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[var(--accent)]"></i> 4 guests</span>
+          </div>
+          <a href="#book" class="btn-dark w-full justify-center">
+            <span>Reserve Loft</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Room 4 -->
+      <div class="room-card reveal">
+        <div class="room-img h-80 lg:h-96">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80" alt="Atelier Studio" class="w-full h-full object-cover">
+        </div>
+        <div class="p-8">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="eyebrow mb-2">Studio</div>
+              <h3 class="font-display text-3xl font-medium">The Atelier Studio</h3>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-3xl text-[var(--accent-deep)]">€160</div>
+              <div class="text-xs text-[var(--muted)] uppercase tracking-wider">per night</div>
+            </div>
+          </div>
+          <p class="text-[var(--muted)] leading-relaxed mb-6">
+            An artist-inspired studio with a writing desk, natural light pouring through tall windows, and a private balcony — ideal for business travelers.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-6 text-sm text-[var(--fg-soft)]">
+            <span class="flex items-center gap-2"><i data-lucide="bed-single" class="w-4 h-4 text-[var(--accent)]"></i> Double bed</span>
+            <span class="flex items-center gap-2"><i data-lucide="maximize" class="w-4 h-4 text-[var(--accent)]"></i> 22 m²</span>
+            <span class="flex items-center gap-2"><i data-lucide="wifi" class="w-4 h-4 text-[var(--accent)]"></i> Work desk</span>
+            <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[var(--accent)]"></i> 2 guests</span>
+          </div>
+          <a href="#book" class="btn-dark w-full justify-center">
+            <span>Reserve Studio</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUEST EXPERIENCE ============ -->
+<section class="py-32 lg:py-44 px-6 lg:px-12 bg-[var(--bg-dark)] text-[var(--fg-light)] relative overflow-hidden">
+  <div class="deco-shape w-96 h-96 bg-[var(--accent)] top-1/4 -left-32"></div>
+  
+  <div class="max-w-7xl mx-auto relative">
+    <div class="text-center mb-20 reveal">
+      <div class="ornament mb-6">
+        <span class="eyebrow text-[var(--accent-light)]">The Guest Experience</span>
+      </div>
+      <h2 class="display-section text-5xl md:text-6xl lg:text-7xl max-w-4xl mx-auto">
+        Days move slower<br>
+        <em class="italic text-[var(--accent-light)] font-light">in the best way.</em>
+      </h2>
+    </div>
+
+    <div class="space-y-24">
+      <!-- Experience 1 -->
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal order-2 lg:order-1">
+          <div class="text-[var(--accent-light)] font-display text-sm tracking-widest mb-4">MORNING</div>
+          <h3 class="font-display text-4xl md:text-5xl font-light mb-6">A slow beginning</h3>
+          <p class="text-white/70 text-lg leading-relaxed mb-6">
+            Wake naturally as soft light filters through linen curtains. The smell of fresh bread drifts from the kitchen. Breakfast is served in the garden courtyard — seasonal fruit, homemade preserves, warm pastries, and coffee brewed just the way you like it.
+          </p>
+          <div class="flex items-center gap-3 text-white/60 text-sm">
+            <i data-lucide="clock" class="w-4 h-4 text-[var(--accent-light)]"></i>
+            <span>7:30 AM – 10:30 AM · Garden courtyard</span>
+          </div>
+        </div>
+        <div class="reveal order-1 lg:order-2 rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1535025183041-0991a977e25b?auto=format&fit=crop&w=1000&q=80" alt="Slow morning" class="w-full h-[480px] object-cover">
+        </div>
+      </div>
+
+      <!-- Experience 2 -->
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1000&q=80" alt="Afternoon peace" class="w-full h-[480px] object-cover">
+        </div>
+        <div class="reveal">
+          <div class="text-[var(--accent-light)] font-display text-sm tracking-widest mb-4">AFTERNOON</div>
+          <h3 class="font-display text-4xl md:text-5xl font-light mb-6">Time to yourself</h3>
+          <p class="text-white/70 text-lg leading-relaxed mb-6">
+            Borrow a book from our library and find a quiet corner. Take a walk through the nearby old town. Or simply close your eyes in the garden and let the afternoon pass. At JOFIR, there's nothing you have to do — and that's the point.
+          </p>
+          <div class="flex items-center gap-3 text-white/60 text-sm">
+            <i data-lucide="book-open" class="w-4 h-4 text-[var(--accent-light)]"></i>
+            <span>Library · Garden · Walking maps provided</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience 3 -->
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="reveal order-2 lg:order-1">
+          <div class="text-[var(--accent-light)] font-display text-sm tracking-widest mb-4">EVENING</div>
+          <h3 class="font-display text-4xl md:text-5xl font-light mb-6">Warmth & conversation</h3>
+          <p class="text-white/70 text-lg leading-relaxed mb-6">
+            As the evening cools, gather around the fireplace in the lounge. Enjoy a glass of local wine, share stories with fellow travelers, or let our team recommend the perfect nearby restaurant for dinner. The night belongs to you.
+          </p>
+          <div class="flex items-center gap-3 text-white/60 text-sm">
+            <i data-lucide="wine" class="w-4 h-4 text-[var(--accent-light)]"></i>
+            <span>Welcome wine · Fireplace lounge · Concierge</span>
+          </div>
+        </div>
+        <div class="reveal order-1 lg:order-2 rounded-3xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1578683010236-d916f924de41?auto=format&fit=crop&w=1000&q=80" alt="Evening warmth" class="w-full h-[480px] object-cover">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACILITIES ============ -->
+<section id="facilities" class="py-32 lg:py-44 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="eyebrow">Amenities & Services</span>
+      <h2 class="display-section text-5xl md:text-6xl lg:text-7xl mt-4 max-w-3xl mx-auto">
+        Everything you need,<br>
+        <em class="italic text-[var(--accent-deep)] font-light">nothing you don't.</em>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 reveal-stagger">
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="concierge-bell" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">24/7 Reception</h4>
+        <p class="text-sm text-[var(--muted)]">Always at your service</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="wifi" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">High-speed Wi-Fi</h4>
+        <p class="text-sm text-[var(--muted)]">Complimentary throughout</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="coffee" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Homemade Breakfast</h4>
+        <p class="text-sm text-[var(--muted)]">Locally sourced daily</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="snowflake" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Climate Control</h4>
+        <p class="text-sm text-[var(--muted)]">Air conditioning & heating</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="trees" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Garden Courtyard</h4>
+        <p class="text-sm text-[var(--muted)]">Private outdoor space</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="car" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Free Parking</h4>
+        <p class="text-sm text-[var(--muted)]">Secure on-site parking</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="utensils" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Dining Service</h4>
+        <p class="text-sm text-[var(--muted)]">In-room dining available</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="shirt" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Laundry Service</h4>
+        <p class="text-sm text-[var(--muted)]">Same-day available</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="book" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Library Lounge</h4>
+        <p class="text-sm text-[var(--muted)]">Curated reading collection</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="flame" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Fireplace</h4>
+        <p class="text-sm text-[var(--muted)]">Cozy lounge area</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="plane" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Airport Transfer</h4>
+        <p class="text-sm text-[var(--muted)]">On request</p>
+      </div>
+      <div class="facility-item flex flex-col items-center text-center p-6">
+        <div class="facility-icon mb-4"><i data-lucide="map" class="w-7 h-7"></i></div>
+        <h4 class="font-medium mb-1">Local Concierge</h4>
+        <p class="text-sm text-[var(--muted)]">Personalized recommendations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="py-32 lg:py-44 px-6 lg:px-12 bg-[var(--bg-soft)]">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="display-section text-5xl md:text-6xl lg:text-7xl mt-4 max-w-3xl mx-auto">
+        A glimpse of <em class="italic text-[var(--accent-deep)] font-light">JOFIR.</em>
+      </h2>
+      <p class="text-[var(--muted)] mt-6 max-w-xl mx-auto">Step inside our world — every corner has a story.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+      <div class="gallery-item h-64 md:h-80 md:row-span-2" data-img="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-8 h-8"></i></div>
+      </div>
+      <div class="gallery-item h-64" data-img="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=600&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-7 h-7"></i></div>
+      </div>
+      <div class="gallery-item h-64" data-img="https://images.unsplash.com/photo-1578683010236-d916f924de41?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1578683010236-d916f924de41?auto=format&fit=crop&w=600&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-7 h-7"></i></div>
+      </div>
+      <div class="gallery-item h-64 md:row-span-2" data-img="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-8 h-8"></i></div>
+      </div>
+      <div class="gallery-item h-64" data-img="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-7 h-7"></i></div>
+      </div>
+      <div class="gallery-item h-64" data-img="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-7 h-7"></i></div>
+      </div>
+      <div class="gallery-item h-64" data-img="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-7 h-7"></i></div>
+      </div>
+      <div class="gallery-item h-64" data-img="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Gallery image">
+        <div class="zoom-icon"><i data-lucide="maximize-2" class="w-7 h-7"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="reviews" class="py-32 lg:py-44 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="eyebrow">Guest Stories</span>
+      <h2 class="display-section text-5xl md:text-6xl lg:text-7xl mt-4 max-w-3xl mx-auto">
+        Loved by those<br>who <em class="italic text-[var(--accent-deep)] font-light">stayed.</em>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 reveal-stagger">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="flex gap-1 mb-4 text-[var(--accent)]">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <p class="text-[var(--fg-soft)] leading-relaxed mb-6 relative z-10">
+          We've stayed in many boutique hotels, but JOFIR is something else. The hosts remembered our anniversary and left a handwritten note with homemade cake in our room. We felt like family.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-[var(--border)]">
+          <div class="w-11 h-11 rounded-full bg-[var(--bg-alt)] flex items-center justify-center font-display text-[var(--accent-deep)] font-medium">EM</div>
+          <div>
+            <div class="font-medium">Eleanor & Marcus</div>
+            <div class="text-sm text-[var(--muted)]">Anniversary trip · London, UK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="flex gap-1 mb-4 text-[var(--accent)]">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <p class="text-[var(--fg-soft)] leading-relaxed mb-6 relative z-10">
+          Traveling for work usually means impersonal hotel rooms. JOFIR was the opposite — the Atelier Studio had a proper desk, great coffee, and a quietness that let me actually focus. Will return.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-[var(--border)]">
+          <div class="w-11 h-11 rounded-full bg-[var(--bg-alt)] flex items-center justify-center font-display text-[var(--accent-deep)] font-medium">DK</div>
+          <div>
+            <div class="font-medium">Daniel Kovač</div>
+            <div class="text-sm text-[var(--muted)]">Business traveler · Vienna, AT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <div class="flex gap-1 mb-4 text-[var(--accent)]">
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+        </div>
+        <p class="text-[var(--fg-soft)] leading-relaxed mb-6 relative z-10">
+          Our kids still talk about the breakfasts at JOFIR. The garden, the pastries, the host who taught them how to say good morning in the local language. This is what traveling with family should feel like.
+        </p>
+        <div class="flex items-center gap-3 pt-4 border-t border-[var(--border)]">
+          <div class="w-11 h-11 rounded-full bg-[var(--bg-alt)] flex items-center justify-center font-display text-[var(--accent-deep)] font-medium">RP</div>
+          <div>
+            <div class="font-medium">The Rossi Family</div>
+            <div class="text-sm text-[var(--muted)]">Family holiday · Milan, IT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review badges -->
+    <div class="mt-16 flex flex-wrap items-center justify-center gap-8 text-[var(--muted)] reveal">
+      <div class="flex items-center gap-3">
+        <div class="font-display text-3xl text-[var(--accent-deep)]">4.9</div>
+        <div>
+          <div class="flex gap-0.5 text-[var(--accent)]">
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+          </div>
+          <div class="text-xs mt-1">Google · 412 reviews</div>
+        </div>
+      </div>
+      <div class="w-px h-10 bg-[var(--border)]"></div>
+      <div class="flex items-center gap-3">
+        <div class="font-display text-3xl text-[var(--accent-deep)]">4.9</div>
+        <div>
+          <div class="flex gap-0.5 text-[var(--accent)]">
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+          </div>
+          <div class="text-xs mt-1">TripAdvisor · 287 reviews</div>
+        </div>
+      </div>
+      <div class="w-px h-10 bg-[var(--border)]"></div>
+      <div class="flex items-center gap-3">
+        <div class="font-display text-3xl text-[var(--accent-deep)]">9.6</div>
+        <div>
+          <div class="text-sm font-medium">Exceptional</div>
+          <div class="text-xs mt-1">Booking.com · 1,204 reviews</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-32 lg:py-44 px-6 lg:px-12 bg-[var(--bg-soft)]">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2 class="display-section text-5xl md:text-6xl mt-4">
+        Frequently asked <em class="italic text-[var(--accent-deep)] font-light">questions.</em>
+      </h2>
+    </div>
+
+    <div class="space-y-2 reveal">
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4 class="font-display text-xl md:text-2xl font-medium">What are the check-in and check-out times?</h4>
+          <i data-lucide="plus" class="faq-icon w-6 h-6 flex-shrink-0"></i>
+        </div>
+        <div class="faq-answer">
+          Check-in is from 3:00 PM, and check-out is by 11:00 AM. If you need early check-in or late check-out, just let us know in advance — we'll do our best to accommodate based on availability, free of charge.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4 class="font-display text-xl md:text-2xl font-medium">Is breakfast included in the room rate?</h4>
+          <i data-lucide="plus" class="faq-icon w-6 h-6 flex-shrink-0"></i>
+        </div>
+        <div class="faq-answer">
+          Yes — our homemade breakfast is included in every stay. Served daily from 7:30 AM to 10:30 AM in the garden courtyard (or in the dining room during colder months). We accommodate vegetarian, vegan, and gluten-free diets with prior notice.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4 class="font-display text-xl md:text-2xl font-medium">Do you offer airport transfers?</h4>
+          <i data-lucide="plus" class="faq-icon w-6 h-6 flex-shrink-0"></i>
+        </div>
+        <div class="faq-answer">
+          Absolutely. We can arrange a private car to meet you at the airport with your name on a sign. Please provide your flight details at least 48 hours in advance. Transfer costs vary by airport and are payable directly to the driver.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4 class="font-display text-xl md:text-2xl font-medium">What is your cancellation policy?</h4>
+          <i data-lucide="plus" class="faq-icon w-6 h-6 flex-shrink-0"></i>
+        </div>
+        <div class="faq-answer">
+          We offer free cancellation up to 7 days before your arrival date for a full refund. Within 7 days, the first night's charge applies. We understand plans change — call us directly and we'll always try to find a fair solution.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4 class="font-display text-xl md:text-2xl font-medium">Is parking available on-site?</h4>
+          <i data-lucide="plus" class="faq-icon w-6 h-6 flex-shrink-0"></i>
+        </div>
+        <div class="faq-answer">
+          Yes, we have a secure, complimentary on-site parking area for up to 8 vehicles. No reservation needed — simply mention your vehicle at check-in. Electric vehicle charging is also available upon request.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4 class="font-display text-xl md:text-2xl font-medium">Are pets welcome at JOFIR?</h4>
+          <i data-lucide="plus" class="faq-icon w-6 h-6 flex-shrink-0"></i>
+        </div>
+        <div class="faq-answer">
+          We welcome well-behaved dogs in selected rooms (Heritage Room and Family Loft) for a small fee of €25 per stay. Please let us know in advance so we can prepare a welcome basket for your companion.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h4 class="font-display text-xl md:text-2xl font-medium">Can the hosts help plan local experiences?</h4>
+          <i data-lucide="plus" class="faq-icon w-6 h-6 flex-shrink-0"></i>
+        </div>
+        <div class="faq-answer">
+          That's one of our favorite parts of hosting. From restaurant reservations and private guides to lesser-known local spots, we're happy to help. Each guest receives a personalized welcome map with our favorite places in the area.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-32 lg:py-44 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 class="display-section text-5xl md:text-6xl lg:text-7xl mt-4 max-w-3xl mx-auto">
+        We'd love to <em class="italic text-[var(--accent-deep)] font-light">hear from you.</em>
+      </h2>
+      <p class="text-[var(--muted)] mt-6 max-w-xl mx-auto">
+        Questions, special requests, or just want to say hello — we're here to help.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 mb-12 reveal-stagger">
+      <div class="contact-card">
+        <div class="w-12 h-12 rounded-xl bg-[var(--bg-soft)] flex items-center justify-center text-[var(--accent-deep)] mb-4">
+          <i data-lucide="map-pin" class="w-6 h-6"></i>
+        </div>
+        <h4 class="font-display text-xl mb-2">Visit us</h4>
+        <p class="text-[var(--muted)] leading-relaxed">
+          14 Old Town Lane<br>
+          Heritage District<br>
+          Lisbon, 1100-123
+        </p>
+      </div>
+      <div class="contact-card">
+        <div class="w-12 h-12 rounded-xl bg-[var(--bg-soft)] flex items-center justify-center text-[var(--accent-deep)] mb-4">
+          <i data-lucide="mail" class="w-6 h-6"></i>
+        </div>
+        <h4 class="font-display text-xl mb-2">Email us</h4>
+        <p class="text-[var(--muted)] leading-relaxed">
+          stay@jofir.com<br>
+          reservations@jofir.com<br>
+          We reply within 4 hours
+        </p>
+      </div>
+      <div class="contact-card">
+        <div class="w-12 h-12 rounded-xl bg-[var(--bg-soft)] flex items-center justify-center text-[var(--accent-deep)] mb-4">
+          <i data-lucide="phone" class="w-6 h-6"></i>
+        </div>
+        <h4 class="font-display text-xl mb-2">Call us</h4>
+        <p class="text-[var(--muted)] leading-relaxed">
+          +351 21 123 4567<br>
+          WhatsApp: +351 91 234 5678<br>
+          Reception open 24/7
+        </p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 reveal">
+      <!-- Map -->
+      <div class="map-container h-[500px]">
+        <iframe 
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-9.1494%2C38.7143%2C-9.1294%2C38.7243&layer=mapnik&marker=38.7193%2C-9.1394"
+          class="w-full h-full border-0"
+          loading="lazy"
+          title="JOFIR location map"></iframe>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-[var(--card)] rounded-3xl p-8 lg:p-10 border border-[var(--border)]">
+        <h3 class="font-display text-3xl mb-2 font-medium">Send a message</h3>
+        <p class="text-[var(--muted)] mb-6 text-sm">We'll get back to you within a few hours.</p>
+        
+        <form class="space-y-4" onsubmit="handleContact(event)">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--muted)] mb-2">First name</label>
+              <input type="text" required class="w-full px-4 py-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors text-sm">
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Last name</label>
+              <input type="text" required class="w-full px-4 py-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors text-sm">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Email</label>
+            <input type="email" required class="w-full px-4 py-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors text-sm">
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Subject</label>
+            <select class="w-full px-4 py-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors text-sm">
+              <option>Booking inquiry</option>
+              <option>Special request</option>
+              <option>Group / Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-[var(--muted)] mb-2">Message</label>
+            <textarea rows="4" required class="w-full px-4 py-3 rounded-xl bg-[var(--bg-soft)] border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none transition-colors text-sm resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-dark w-full justify-center">
+            <span>Send Message</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta py-32 lg:py-44 px-6 lg:px-12 text-center text-[var(--fg-light)] relative">
+  <div class="relative z-10 max-w-4xl mx-auto reveal">
+    <div class="ornament mb-6">
+      <span class="eyebrow text-[var(--accent-light)]">Your Escape Awaits</span>
+    </div>
+    <h2 class="display-section text-5xl md:text-7xl lg:text-8xl mb-8">
+      Stay with us,<br>
+      <em class="italic text-[var(--accent-light)] font-light">stay in memory.</em>
+    </h2>
+    <p class="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+      Reserve your room directly with JOFIR — best rate guaranteed, no booking fees, and a personal welcome from our family to yours.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#book" class="btn-primary">
+        <span>Book Your Stay</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="https://wa.me/351912345678" class="btn-outline">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-[var(--bg-dark)] text-[var(--fg-light)] pt-20 pb-8 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+        <div class="logo-text text-2xl mb-4">JOFIR</div>
+        <p class="text-white/60 leading-relaxed text-sm mb-6">
+          A boutique guest house where warm hospitality, elegant design, and quiet comfort meet. Founded in 2014, run with heart ever since.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-[var(--accent)] hover:border-[var(--accent)] transition-colors" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-[var(--accent)] hover:border-[var(--accent)] transition-colors" aria-label="Facebook">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-[var(--accent)] hover:border-[var(--accent)] transition-colors" aria-label="Twitter">
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h5 class="font-display text-lg mb-5">Explore</h5>
+        <ul class="space-y-3 text-sm text-white/60">
+          <li><a href="#about" class="hover:text-[var(--accent-light)] transition-colors">About JOFIR</a></li>
+          <li><a href="#rooms" class="hover:text-[var(--accent-light)] transition-colors">Our Rooms</a></li>
+          <li><a href="#gallery" class="hover:text-[var(--accent-light)] transition-colors">Gallery</a></li>
+          <li><a href="#facilities" class="hover:text-[var(--accent-light)] transition-colors">Facilities</a></li>
+          <li><a href="#reviews" class="hover:text-[var(--accent-light)] transition-colors">Guest Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h5 class="font-display text-lg mb-5">Contact</h5>
+        <ul class="space-y-3 text-sm text-white/60">
+          <li class="flex items-start gap-3">
+            <i data-lucide="map-pin" class="w-4 h-4 mt-1 text-[var(--accent-light)] flex-shrink-0"></i>
+            <span>14 Old Town Lane, Lisbon 1100-123</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="mail" class="w-4 h-4 mt-1 text-[var(--accent-light)] flex-shrink-0"></i>
+            <span>stay@jofir.com</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="phone" class="w-4 h-4 mt-1 text-[var(--accent-light)] flex-shrink-0"></i>
+            <span>+351 21 123 4567</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h5 class="font-display text-lg mb-5">Newsletter</h5>
+        <p class="text-sm text-white/60 mb-4 leading-relaxed">Seasonal stories, special offers, and quiet moments from JOFIR. Twice a year, no more.</p>
+        <form class="flex gap-2" onsubmit="handleNewsletter(event)">
+          <input type="email" required placeholder="Your email" class="newsletter-input flex-1 text-sm">
+          <button type="submit" class="bg-[var(--accent)] hover:bg-[var(--accent-deep)] text-white px-4 rounded-full transition-colors flex items-center justify-center" aria-label="Subscribe">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 border-t border-white/10 flex flex-wrap justify-between items-center gap-4 text-sm text-white/50">
+      <div>© 2024 JOFIR Boutique Guest House. All rights reserved.</div>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-[var(--accent-light)] transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-[var(--accent-light)] transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-[var(--accent-light)] transition-colors">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a href="https://wa.me/351912345678" class="whatsapp-float" aria-label="WhatsApp">
+  <i data-lucide="message-circle" class="w-6 h-6"></i>
+</a>
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <i data-lucide="arrow-up" class="w-5 h-5"></i>
+</button>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="absolute top-6 right-6 text-white p-2 hover:opacity-70" id="lightboxClose" aria-label="Close">
+    <i data-lucide="x" class="w-8 h-8"></i>
+  </button>
+  <button class="absolute left-6 text-white p-2 hover:opacity-70" id="lightboxPrev" aria-label="Previous">
+    <i data-lucide="chevron-left" class="w-8 h-8"></i>
+  </button>
+  <img src="" alt="Gallery image" id="lightboxImg">
+  <button class="absolute right-6 text-white p-2 hover:opacity-70" id="lightboxNext" aria-label="Next">
+    <i data-lucide="chevron-right" class="w-8 h-8"></i>
+  </button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i data-lucide="check-circle" class="w-5 h-5 text-[var(--accent-light)]"></i>
+  <span id="toastMsg">Message sent successfully.</span>
+</div>
+
+<script>
+  // Initialize Lucide icons
+  lucide.createIcons();
+
+  // ============ NAVBAR SCROLL ============
+  const navbar = document.querySelector('.navbar');
+  const backTop = document.getElementById('backTop');
+  
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 60;
+    navbar.classList.toggle('scrolled', scrolled);
+    backTop.classList.toggle('visible', window.scrollY > 600);
+    
+    // Active nav link based on scroll position
+    const sections = document.querySelectorAll('section[id]');
+    let current = '';
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 120 && rect.bottom >= 120) {
+        current = section.getAttribute('id');
+      }
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+    });
+  });
+
+  // ============ MOBILE MENU ============
+  const menuToggle = document.getElementById('menuToggle');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  
+  menuToggle.addEventListener('click', () => mobileMenu.classList.add('active'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('active'));
+  document.querySelectorAll('.mobile-link, .mobile-menu .btn-primary').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+  });
+
+  // ============ BACK TO TOP ============
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // ============ SCROLL REVEAL ============
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+  
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => observer.observe(el));
+
+  // ============ STATS COUNTER ============
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const duration = 2000;
+        const start = performance.now();
+        const animate = (now) => {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(animate);
+          else el.textContent = target.toLocaleString() + (el.dataset.suffix || '');
+        };
+        requestAnimationFrame(animate);
+        statsObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  document.querySelectorAll('.stat-number').forEach(el => statsObserver.observe(el));
+
+  // ============ FAQ ACCORDION ============
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+
+  // ============ GALLERY LIGHTBOX ============
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  let currentIdx = 0;
+  const images = Array.from(galleryItems).map(item => item.dataset.img);
+
+  galleryItems.forEach((item, idx) => {
+    item.addEventListener('click', () => {
+      currentIdx = idx;
+      lightboxImg.src = images[currentIdx];
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+  
+  const showImage = (idx) => {
+    currentIdx = (idx + images.length) % images.length;
+    lightboxImg.style.opacity = '0';
+    setTimeout(() => {
+      lightboxImg.src = images[currentIdx];
+      lightboxImg.style.opacity = '1';
+    }, 200);
+  };
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxPrev.addEventListener('click', () => showImage(currentIdx - 1));
+  lightboxNext.addEventListener('click', () => showImage(currentIdx + 1));
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showImage(currentIdx - 1);
+    if (e.key === 'ArrowRight') showImage(currentIdx + 1);
+  });
+  lightboxImg.style.transition = 'opacity 0.3s ease';
+
+  // ============ TOAST ============
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  
+  const showToast = (msg) => {
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  };
+
+  // ============ FORM HANDLERS ============
+  function formatDateLabel(value) {
+    return new Date(value).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function handleBooking(e) {
+    e.preventDefault();
+    const form = e.target;
+    const checkin = form.querySelector('#bookingCheckin').value;
+    const checkout = form.querySelector('#bookingCheckout').value;
+    const guests = form.querySelector('#bookingGuests').value;
+    const summary = document.getElementById('bookingSummary');
+    const summaryText = document.getElementById('bookingSummaryText');
+
+    if (!checkin || !checkout) {
+      showToast('Please choose both check-in and check-out dates.');
+      return;
+    }
+
+    if (checkout <= checkin) {
+      showToast('Check-out must be later than check-in.');
+      return;
+    }
+
+    const nights = Math.round((new Date(checkout) - new Date(checkin)) / 86400000);
+    summaryText.innerHTML = `Tanggal tiba <strong>${formatDateLabel(checkin)}</strong> sampai <strong>${formatDateLabel(checkout)}</strong><br>${nights} malam · ${guests}.
+      <br><span class="text-white/70 text-xs">Tim kami akan menghubungi Anda segera untuk konfirmasi dan ketersediaan kamar.</span>`;
+    summary.classList.remove('hidden');
+    showToast(`Permintaan booking ${nights} malam telah dikirim. Kami akan menghubungi Anda segera.`);
+  }
+
+  function handleContact(e) {
+    e.preventDefault();
+    showToast('Thank you for your message. We will reply within 4 hours.');
+    e.target.reset();
+  }
+
+  function handleNewsletter(e) {
+    e.preventDefault();
+    showToast('Welcome to the JOFIR circle. Check your inbox.');
+    e.target.reset();
+  }
+
+  // ============ SMOOTH SCROLL ANCHOR LINKS ============
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href === '#' || href.length < 2) return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: offset, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ============ SET MIN DATES FOR BOOKING ============
+  const today = new Date().toISOString().split('T')[0];
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+  const checkinInput = document.getElementById('bookingCheckin');
+  const checkoutInput = document.getElementById('bookingCheckout');
+
+  if (checkinInput) {
+    checkinInput.min = today;
+    checkinInput.addEventListener('change', () => {
+      if (!checkinInput.value) return;
+      const nextDay = new Date(checkinInput.value);
+      nextDay.setDate(nextDay.getDate() + 1);
+      checkoutInput.min = nextDay.toISOString().split('T')[0];
+      if (checkoutInput.value && checkoutInput.value <= checkinInput.value) {
+        checkoutInput.value = '';
+      }
+    });
+  }
+
+  if (checkoutInput) {
+    checkoutInput.min = tomorrow;
+  }
+</script>
+
+</body>
+</html>
